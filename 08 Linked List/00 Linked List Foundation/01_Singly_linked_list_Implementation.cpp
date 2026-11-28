@@ -1,10 +1,9 @@
 #include <iostream>
 using namespace std;
-
 struct Node
 {
     int data;
-    Node* next;
+    Node *next;
 
     Node(int value)
     {
@@ -13,11 +12,11 @@ struct Node
     }
 };
 
-// -------------------- TRAVERSAL --------------------
+// TRAVERSAL
 
-void printList(Node* head)
+void printList(Node *head)
 {
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp != nullptr)
     {
@@ -28,13 +27,13 @@ void printList(Node* head)
     cout << '\n';
 }
 
-// -------------------- LENGTH --------------------
+//  LENGTH
 
-int length(Node* head)
+int length(Node *head)
 {
     int count = 0;
 
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp != nullptr)
     {
@@ -45,11 +44,11 @@ int length(Node* head)
     return count;
 }
 
-// -------------------- SEARCH --------------------
+//  SEARCH
 
-bool search(Node* head, int target)
+bool search(Node *head, int target)
 {
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp != nullptr)
     {
@@ -64,21 +63,21 @@ bool search(Node* head, int target)
     return false;
 }
 
-// -------------------- INSERT HEAD --------------------
+// INSERT HEAD
 
-void insertAtHead(Node*& head, int value)
+void insertAtHead(Node *&head, int value)
 {
-    Node* newNode = new Node(value);
+    Node *newNode = new Node(value);
 
     newNode->next = head;
     head = newNode;
 }
 
-// -------------------- INSERT TAIL --------------------
+// INSERT TAIL
 
-void insertAtTail(Node*& head, int value)
+void insertAtTail(Node *&head, int value)
 {
-    Node* newNode = new Node(value);
+    Node *newNode = new Node(value);
 
     if (head == nullptr)
     {
@@ -86,7 +85,7 @@ void insertAtTail(Node*& head, int value)
         return;
     }
 
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp->next != nullptr)
     {
@@ -96,9 +95,9 @@ void insertAtTail(Node*& head, int value)
     temp->next = newNode;
 }
 
-// -------------------- INSERT POSITION --------------------
+// INSERT POSITION
 
-void insertAtPosition(Node*& head, int value, int pos)
+void insertAtPosition(Node *&head, int value, int pos)
 {
     if (pos < 0)
     {
@@ -111,7 +110,7 @@ void insertAtPosition(Node*& head, int value, int pos)
         return;
     }
 
-    Node* temp = head;
+    Node *temp = head;
 
     for (int i = 0; i < pos - 1 && temp != nullptr; i++)
     {
@@ -123,30 +122,30 @@ void insertAtPosition(Node*& head, int value, int pos)
         return;
     }
 
-    Node* newNode = new Node(value);
+    Node *newNode = new Node(value);
 
     newNode->next = temp->next;
     temp->next = newNode;
 }
 
-// -------------------- DELETE HEAD --------------------
+//  DELETE HEAD 
 
-void deleteHead(Node*& head)
+void deleteHead(Node *&head)
 {
     if (head == nullptr)
     {
         return;
     }
 
-    Node* temp = head;
+    Node *temp = head;
     head = head->next;
 
     delete temp;
 }
 
-// -------------------- DELETE TAIL --------------------
+//  DELETE TAIL
 
-void deleteTail(Node*& head)
+void deleteTail(Node *&head)
 {
     if (head == nullptr)
     {
@@ -160,23 +159,23 @@ void deleteTail(Node*& head)
         return;
     }
 
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp->next->next != nullptr)
     {
         temp = temp->next;
     }
 
-    Node* nodeToDelete = temp->next;
+    Node *nodeToDelete = temp->next;
 
     temp->next = nullptr;
 
     delete nodeToDelete;
 }
 
-// -------------------- DELETE POSITION --------------------
+//  DELETE POSITION
 
-void deleteAtPosition(Node*& head, int pos)
+void deleteAtPosition(Node *&head, int pos)
 {
     if (head == nullptr || pos < 0)
     {
@@ -189,7 +188,7 @@ void deleteAtPosition(Node*& head, int pos)
         return;
     }
 
-    Node* temp = head;
+    Node *temp = head;
 
     for (int i = 0; i < pos - 1 && temp != nullptr; i++)
     {
@@ -201,18 +200,17 @@ void deleteAtPosition(Node*& head, int pos)
         return;
     }
 
-    Node* nodeToDelete = temp->next;
+    Node *nodeToDelete = temp->next;
 
     temp->next = nodeToDelete->next;
 
     delete nodeToDelete;
 }
 
-// -------------------- UPDATE --------------------
-
-void updateValue(Node* head, int oldValue, int newValue)
+//  UPDATE
+void updateValue(Node *head, int oldValue, int newValue)
 {
-    Node* temp = head;
+    Node *temp = head;
 
     while (temp != nullptr)
     {
@@ -226,23 +224,23 @@ void updateValue(Node* head, int oldValue, int newValue)
     }
 }
 
-// -------------------- DESTROY --------------------
+//  DESTROY
 
-void destroyList(Node*& head)
+void destroyList(Node *&head)
 {
     while (head != nullptr)
     {
-        Node* temp = head;
+        Node *temp = head;
         head = head->next;
         delete temp;
     }
 }
 
-// -------------------- MAIN --------------------
+// MAIN 
 
 int main()
 {
-    Node* head = nullptr;
+    Node *head = nullptr;
 
     insertAtHead(head, 20);
     insertAtHead(head, 10);
