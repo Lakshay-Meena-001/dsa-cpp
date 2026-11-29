@@ -15,42 +15,49 @@ struct Node
 
 Node *reverseBetween(Node *head, int left, int right)
 {
+    // Case 1: Empty list or no reversal needed
     if (head == nullptr || left == right)
     {
         return head;
     }
 
-    // dummy isliye maan lo start hi first element se ho gaya uska prev dummy kaam ayga
+    // Step 1: Create dummy node
     Node *dummy = new Node(0);
     dummy->next = head;
 
-    //to sb dummy se start karo left-1 element tak traverse
+    // Step 2: Move prev to the node just before left
     Node *prev = dummy;
 
-    // left and right k beech ka reverse karna hai just left se ek pehle
     for (int i = 1; i < left; i++)
     {
         prev = prev->next;
     }
 
+    // Step 3: curr points to the first node of the portion
     Node *curr = prev->next;
 
-    // Reverse the required portion
+    // Step 4: Reverse using head insertion technique
     for (int i = 0; i < right - left; i++)
     {
+        // Pick the node immediately after curr
         Node *next = curr->next;
 
         // Remove next from its current position
         curr->next = next->next;
 
-        // Insert next at the beginning of reversed portion
+        // Insert next at the beginning of the reversed portion
         next->next = prev->next;
 
-        // Connect previous part with next
+        // Connect previous part with the newly inserted node
         prev->next = next;
     }
 
-    return dummy->next;
+    // Step 5: Return actual head
+    Node *newHead = dummy->next;
+
+    delete dummy;
+
+    return newHead;
 }
 
 void printList(Node *head)
@@ -66,9 +73,6 @@ void printList(Node *head)
 
 int main()
 {
-    // Create:
-    // 1 -> 2 -> 3 -> 4 -> 5 -> NULL
-
     Node *head = new Node(1);
     head->next = new Node(2);
     head->next->next = new Node(3);
@@ -83,9 +87,7 @@ int main()
 
     head = reverseBetween(head, left, right);
 
-    cout << "After Reversing Positions "
-         << left << " to " << right << ":\n";
-
+    cout << "After Reversal:\n";
     printList(head);
 
     return 0;

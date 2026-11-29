@@ -12,13 +12,13 @@ int findKthPositive(const vector<int> &arr, int k)
     /*
     arr = [2, 3, 4, 7, 11]
 
-Index = 3
-Value = 7
+    Index = 3
+    Value = 7
 
-Total positive numbers = 7
-Present array elements = 4
+    Total positive numbers = 7
+    Present array elements = 4
 
-Missing = 7 - 4 = 3
+    Missing = 7 - 4 = 3
     */
 
     // Find the first index where missing count >= k.

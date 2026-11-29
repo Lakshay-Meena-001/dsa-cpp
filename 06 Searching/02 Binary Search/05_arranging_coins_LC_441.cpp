@@ -12,7 +12,7 @@ int arrangeCoins(int n)
     {
         int mid = low + (high - low) / 2;
 
-        // Calculate coins required for mid complete rows
+        // Calculate coins required for mid complete rows simple sum on first n natural numbers formula
         long long required = 1LL * mid * (mid + 1) / 2;
 
         if (required <= n)

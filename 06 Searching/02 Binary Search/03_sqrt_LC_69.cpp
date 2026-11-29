@@ -15,7 +15,9 @@ public:
             long long square = 1LL * mid * mid;
 
             if (square == x)
+            {
                 return mid;
+            }
 
             if (square < x)
             {

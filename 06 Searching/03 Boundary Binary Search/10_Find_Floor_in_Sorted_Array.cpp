@@ -36,9 +36,7 @@ int upperBound(const vector<int> &arr, int x)
 // Returns -1 if no such element exists.
 int findFloor(const vector<int> &arr, int x)
 {
-    int afterFloor = upperBound(arr, x);
-
-    int floorIndex = afterFloor - 1;
+    int floorIndex = upperBound(arr, x) - 1;
 
     if (floorIndex < 0)
     {

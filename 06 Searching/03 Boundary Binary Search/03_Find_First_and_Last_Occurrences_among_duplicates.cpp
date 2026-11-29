@@ -55,9 +55,7 @@ int upperBound(const vector<int> &arr, int target)
 
 // Returns {first occurrence, last occurrence}.
 // Returns {-1, -1} if target is not present.
-pair<int, int> findFirstAndLast(
-    const vector<int> &arr,
-    int target)
+pair<int, int> findFirstAndLast(const vector<int> &arr, int target)
 {
     int n = arr.size();
 
@@ -68,9 +66,8 @@ pair<int, int> findFirstAndLast(
     {
         return {-1, -1};
     }
-
-    int afterLast = upperBound(arr, target);
-    int last = afterLast - 1;
+    // upper bound strictly greater uske niche wal aelement target hi hoga to -1 kiya 
+    int last = upperBound(arr, target) - 1;
 
     return {first, last};
 }
