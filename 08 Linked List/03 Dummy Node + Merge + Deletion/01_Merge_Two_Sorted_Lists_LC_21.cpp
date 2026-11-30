@@ -22,7 +22,7 @@ ListNode *mergeTwoLists(ListNode *l1, ListNode *l2)
     // Tail final merged list ke last node ko track karega
     ListNode *tail = dummy;
 
-    while (l1 != NULL && l2 != NULL)
+    while (l1 != nullptr && l2 != nullptr)
     {
         // Jo node chhota hai usko attach karo
         if (l1->data <= l2->data)
@@ -42,7 +42,7 @@ ListNode *mergeTwoLists(ListNode *l1, ListNode *l2)
 
     // Ek list mein nodes bach gaye hain
     // Remaining part already sorted hai
-    if (l1 != NULL)
+    if (l1 != nullptr)
     {
         tail->next = l1;
     }
