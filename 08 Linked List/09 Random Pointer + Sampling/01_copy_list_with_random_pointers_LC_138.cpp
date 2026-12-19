@@ -1,177 +1,198 @@
+
 #include <iostream>
 #include <unordered_map>
 using namespace std;
 
-// ListNode structure
+/*
+QUESTION:
+A Linked List contains three pointers:
+1. val    -> Stores node value.
+2. next   -> Points to the next node.
+3. random -> Points to any node in the Linked List or NULL.
+
+Create a deep copy of the Linked List.
+
+INPUT:
+1 -> 2 -> 3
+
+Random Pointers:
+1 -> 3
+2 -> 1
+3 -> 2
+
+OUTPUT:
+A completely independent copy of the original Linked List
+with the same next and random connections.
+*/
+
+// Step 1: Create Linked List Node
 struct ListNode
 {
     int val;
     ListNode *next;
     ListNode *random;
 
-    ListNode(int val)
+    ListNode(int value)
     {
-        this->val = val;
-        next = NULL;
-        random = NULL;
+        val = value;
+        next = nullptr;
+        random = nullptr;
     }
 };
 
-// APPROACH 1: HASHMAP
-// Time  : O(n)
-// Space : O(n)
-
-ListNode *copyRandomListHashMap(ListNode *head)
+class Solution
 {
-    if (head == NULL)
+public:
+    // APPROACH 1: HASHMAP
+    // Time Complexity: O(n)
+    // Auxiliary Space: O(n)
+
+    ListNode *copyRandomListHashMap(ListNode *head)
     {
-        return NULL;
-    }
-
-    unordered_map<ListNode *, ListNode *> mp;
-
-    // Step 1: Create copy of every node
-    ListNode *curr = head;
-
-    while (curr != NULL)
-    {
-        // jo current node(address not value, ListNode* ->ListNode*) hai uski maping new node k sath
-        mp[curr] = new ListNode(curr->val);
-        curr = curr->next;
-    }
-
-    // Step 2: Connect next and random pointers
-    curr = head;
-
-    while (curr != NULL)
-    {
-        // Connect next
-        // A'->next = B'
-        mp[curr]->next = mp[curr->next];
-
-        // Connect random
-        if (curr->random != NULL)
+        // Base Case: Empty list requires no copying.
+        if (head == nullptr)
         {
-            mp[curr]->random = mp[curr->random];
-        }
-        else
-        {
-            mp[curr]->random = NULL;
+            return nullptr;
         }
 
-        curr = curr->next;
-    }
+        // Map original node addresses to their copied node addresses.
+        unordered_map<ListNode *, ListNode *> nodeMap;
 
-    return mp[head];
-}
+        // Step 2: Create a Copy of Every Node
+        ListNode *current = head;
 
-// APPROACH 2: INTERWEAVING
-// Time  : O(n)
-// Space : O(1) extra space
-
-ListNode *copyRandomListInterweaving(ListNode *head)
-{
-    if (head == NULL)
-    {
-        return NULL;
-    }
-
-    // Step 1: Create copy nodes and place them immediately after their original nodes.
-
-    // Original:
-    // A -> B -> C
-
-    // Becomes:
-    // A -> A' -> B -> B' -> C -> C'
-
-    ListNode *curr = head;
-
-    while (curr != NULL)
-    {
-        ListNode *copy = new ListNode(curr->val);
-
-        // to avoid list
-        copy->next = curr->next;
-        curr->next = copy;
-
-        curr = copy->next;
-    }
-
-    // Step 2: Set random pointers
-
-    // Since:
-    // original->next = copy
-
-    // Therefore:
-    // original->random->next = copy of random node
-
-    curr = head;
-
-    while (curr != NULL)
-    {
-        ListNode *copy = curr->next;
-
-        if (curr->random != NULL)
+        while (current != nullptr)
         {
-            copy->random = curr->random->next;
-        }
-        else
-        {
-            copy->random = NULL;
+            // Map the original node address to its newly created copy.
+            nodeMap[current] = new ListNode(current->val);
+
+            current = current->next;
         }
 
-        curr = copy->next;
+        // Step 3: Connect Next and Random Pointers
+        current = head;
+
+        while (current != nullptr)
+        {
+            // Connect the next pointer of the copied node.
+            nodeMap[current]->next = nodeMap[current->next];
+
+            // Connect the random pointer of the copied node.
+            nodeMap[current]->random = nodeMap[current->random];
+
+            current = current->next;
+        }
+
+        // Return the copy of the original head.
+        return nodeMap[head];
     }
 
-    // Step 3: Separate original and copied lists
+    // APPROACH 2: INTERWEAVING
+    // Time Complexity: O(n)
+    // Auxiliary Space: O(1)
 
-    // A -> A' -> B -> B' -> C -> C'
-
-    // Becomes:
-
-    // Original: A -> B -> C
-    // Copy:     A' -> B' -> C'
-
-    curr = head;
-
-    ListNode *copyHead = head->next;
-
-    while (curr != NULL)
+    ListNode *copyRandomListInterweaving(ListNode *head)
     {
-        ListNode *copy = curr->next;
-
-        // Restore original list
-        curr->next = copy->next;
-
-        // Connect copied list
-        if (copy->next != NULL)
+        // Base Case: Empty list requires no copying.
+        if (head == nullptr)
         {
-            copy->next = copy->next->next;
-        }
-        else
-        {
-            copy->next = NULL;
+            return nullptr;
         }
 
-        curr = curr->next;
+        // Step 2: Create Copy Nodes Between Original Nodes
+
+        // Original:
+        // A -> B -> C
+
+        // After inserting copies:
+        // A -> A' -> B -> B' -> C -> C'
+
+        ListNode *current = head;
+
+        while (current != nullptr)
+        {
+            // Create a copy of the current node.
+            ListNode *copy = new ListNode(current->val);
+
+            // Connect the copy to the next original node.
+            copy->next = current->next;
+
+            // Insert the copy immediately after the original node.
+            current->next = copy;
+
+            // Move to the next original node.
+            current = copy->next;
+        }
+
+        // Step 3: Assign Random Pointers to Copy Nodes
+
+        // Original node's next points to its copy.
+        // Original random node's next points to its copy.
+
+        current = head;
+
+        while (current != nullptr)
+        {
+            ListNode *copy = current->next;
+
+            // Connect the copy's random pointer.
+            if (current->random != nullptr)
+            {
+                copy->random = current->random->next;
+            }
+
+            // Move to the next original node.
+            current = copy->next;
+        }
+
+        // Step 4: Separate Original and Copied Linked Lists
+
+        // Before:
+        // A -> A' -> B -> B' -> C -> C'
+
+        // After:
+        // Original: A -> B -> C
+        // Copy:     A' -> B' -> C'
+
+        current = head;
+
+        // Store the head of the copied Linked List.
+        ListNode *copyHead = head->next;
+
+        while (current != nullptr)
+        {
+            ListNode *copy = current->next;
+
+            // Restore the original Linked List.
+            current->next = copy->next;
+
+            // Connect the copied node to the next copied node.
+            if (copy->next != nullptr)
+            {
+                copy->next = copy->next->next;
+            }
+
+            // Move to the next original node.
+            current = current->next;
+        }
+
+        // Return the head of the copied Linked List.
+        return copyHead;
     }
+};
 
-    return copyHead;
-}
-
-// PRINT LINKED LIST
-
+// Step 3: Print Linked List with Random Pointers
 void printList(ListNode *head)
 {
-    ListNode *curr = head;
+    ListNode *current = head;
 
-    while (curr != NULL)
+    while (current != nullptr)
     {
-        cout << "ListNode: " << curr->val;
+        cout << "Node: " << current->val;
 
-        if (curr->random != NULL)
+        if (current->random != nullptr)
         {
-            cout << ", Random: " << curr->random->val;
+            cout << ", Random: " << current->random->val;
         }
         else
         {
@@ -180,67 +201,176 @@ void printList(ListNode *head)
 
         cout << endl;
 
-        curr = curr->next;
+        current = current->next;
     }
 
     cout << endl;
 }
 
-// DELETE LINKED LIST
-
+// Step 4: Delete Linked List
 void deleteList(ListNode *head)
 {
-    while (head != NULL)
+    while (head != nullptr)
     {
         ListNode *temp = head;
         head = head->next;
+
         delete temp;
     }
 }
 
-// MAIN
-
 int main()
 {
-    // Create original linked list
-    //
-    // 1 -> 2 -> 3 -> NULL
-    //
-    // Random:
-    // 1 -> 3
-    // 2 -> 1
-    // 3 -> 2
-
+    // Create Original Linked List.
     ListNode *head = new ListNode(1);
     head->next = new ListNode(2);
     head->next->next = new ListNode(3);
 
-    head->random = head->next->next;       // 1 -> 3
-    head->next->random = head;             // 2 -> 1
-    head->next->next->random = head->next; // 3 -> 2
+    // Assign Random Pointers.
+    head->random = head->next->next;
+    head->next->random = head;
+    head->next->next->random = head->next;
 
+    Solution obj;
+
+    // Print Original Linked List.
     cout << "Original List:\n";
     printList(head);
 
-    // APPROACH 1: HASHMAP
+    // Approach 1: Copy Using HashMap.
+    ListNode *copy1 = obj.copyRandomListHashMap(head);
 
-    ListNode *copy1 = copyRandomListHashMap(head);
-
-    cout << "Copy using HashMap:\n";
+    cout << "Copy Using HashMap:\n";
     printList(copy1);
 
-    // APPROACH 2: INTERWEAVING
+    // Approach 2: Copy Using Interweaving.
+    ListNode *copy2 = obj.copyRandomListInterweaving(head);
 
-    ListNode *copy2 = copyRandomListInterweaving(head);
-
-    cout << "Copy using Interweaving:\n";
+    cout << "Copy Using Interweaving:\n";
     printList(copy2);
 
-    // Cleanup
-
+    // Delete all three independent Linked Lists.
     deleteList(head);
     deleteList(copy1);
     deleteList(copy2);
 
     return 0;
 }
+
+/*
+DRY RUN: HASHMAP APPROACH
+
+Original List:
+1 -> 2 -> 3
+
+Random:
+1 -> 3
+2 -> 1
+3 -> 2
+
+
+STEP 1: CREATE COPY NODES
+
+Map original addresses to copied addresses.
+
+Original 1 -> Copy 1'
+Original 2 -> Copy 2'
+Original 3 -> Copy 3'
+
+STEP 2: CONNECT NEXT POINTERS
+
+1' -> 2'
+2' -> 3'
+3' -> NULL
+
+STEP 3: CONNECT RANDOM POINTERS
+
+1' -> 3'
+2' -> 1'
+3' -> 2'
+
+FINAL COPY:
+
+1' -> 2' -> 3'
+
+Both next and random connections are preserved.
+
+
+DRY RUN: INTERWEAVING APPROACH
+
+ORIGINAL:
+
+1 -> 2 -> 3
+
+
+STEP 1: INSERT COPY NODES
+
+Insert each copy immediately after its original node.
+
+1 -> 1' -> 2 -> 2' -> 3 -> 3'
+
+
+STEP 2: CONNECT RANDOM POINTERS
+
+Since every original node is followed by its copy:
+
+original->next = copy
+
+Therefore:
+
+original->random->next = copy of random node
+
+Connections:
+
+1' -> 3'
+2' -> 1'
+3' -> 2'
+
+
+STEP 3: SEPARATE BOTH LINKED LISTS
+
+Restore Original:
+
+1 -> 2 -> 3
+
+Extract Copy:
+
+1' -> 2' -> 3'
+
+FINAL RESULT:
+
+Original and copied Linked Lists are independent.
+
+
+COMPLEXITY:
+
+Let n = Number of nodes.
+
+HASHMAP APPROACH:
+Time Complexity: O(n)
+Auxiliary Space: O(n)
+HashMap stores the mapping of original and copied nodes.
+
+INTERWEAVING APPROACH:
+Time Complexity: O(n)
+Auxiliary Space: O(1)
+No additional HashMap or array is used.
+
+KEY CONCEPTS:
+
+1. HashMap:
+   Original Node Address -> Copied Node Address.
+
+2. Interweaving:
+   Insert copied nodes immediately after original nodes.
+
+3. Random Connection:
+   original->random->next gives the copied random node.
+
+4. Separation:
+   Restore the original list and extract the copied list.
+
+IMPORTANT:
+Both approaches create independent copied nodes.
+Changing the copied list must not modify the original list.
+*/

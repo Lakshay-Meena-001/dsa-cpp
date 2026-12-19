@@ -1,11 +1,67 @@
+
 #include <iostream>
 #include <vector>
 using namespace std;
 
+/*
+QUESTION:
+Design a Circular Queue using an Array.
+
+A Circular Queue follows FIFO (First In First Out).
+
+Unlike a normal queue, the last position connects back
+to the first position.
+
+OPERATIONS:
+
+1. enQueue(value):
+   Insert an element at the rear.
+
+2. deQueue():
+   Remove an element from the front.
+
+3. Front():
+   Return the front element.
+
+4. Rear():
+   Return the rear element.
+
+5. isEmpty():
+   Check whether the queue is empty.
+
+6. isFull():
+   Check whether the queue is full.
+
+INPUT:
+capacity = 5
+
+enQueue(10)
+enQueue(20)
+enQueue(30)
+enQueue(40)
+enQueue(50)
+deQueue()
+deQueue()
+enQueue(60)
+enQueue(70)
+
+OUTPUT:
+Front = 30
+Rear = 70
+
+KEY IDEA:
+Array + Front + Rear + Size
+
+Circular movement:
+(index + 1) % capacity
+*/
+
+// Step 1: Create Circular Queue
 class MyCircularQueue
 {
 private:
 
+    // Step 2: Declare Variables
     vector<int> arr;
 
     int front;
@@ -14,7 +70,8 @@ private:
     int capacity;
 
 public:
-    // Constructor
+
+    // Step 3: Constructor
     MyCircularQueue(int k)
     {
         capacity = k;
@@ -25,10 +82,9 @@ public:
         size = 0;
     }
 
-    // Insert element
+    // Step 4: Insert Element
     bool enQueue(int value)
     {
-        // Queue full
         if (isFull())
         {
             return false;
@@ -37,7 +93,6 @@ public:
         // Move rear circularly
         rear = (rear + 1) % capacity;
 
-        // Insert value
         arr[rear] = value;
 
         size++;
@@ -45,10 +100,9 @@ public:
         return true;
     }
 
-    // Remove element
+    // Step 5: Remove Element
     bool deQueue()
     {
-        // Queue empty
         if (isEmpty())
         {
             return false;
@@ -62,7 +116,7 @@ public:
         return true;
     }
 
-    // Return front element
+    // Step 6: Return Front Element
     int Front()
     {
         if (isEmpty())
@@ -73,7 +127,7 @@ public:
         return arr[front];
     }
 
-    // Return rear element
+    // Step 7: Return Rear Element
     int Rear()
     {
         if (isEmpty())
@@ -84,19 +138,20 @@ public:
         return arr[rear];
     }
 
-    // Check empty
+    // Step 8: Check Empty
     bool isEmpty()
     {
         return size == 0;
     }
 
-    // Check full
+    // Step 9: Check Full
     bool isFull()
     {
         return size == capacity;
     }
 };
 
+// Step 10: Main Function
 int main()
 {
     MyCircularQueue q(5);
@@ -120,7 +175,6 @@ int main()
     cout << "Front after deletion: " << q.Front() << endl;
     cout << "Rear after deletion: " << q.Rear() << endl;
 
-    // Circular insertion
     cout << "enQueue(60): " << q.enQueue(60) << endl;
     cout << "enQueue(70): " << q.enQueue(70) << endl;
 
@@ -129,3 +183,183 @@ int main()
 
     return 0;
 }
+
+/*
+DRY RUN:
+
+CAPACITY = 5
+
+Initial State:
+
+front = 0
+rear = -1
+size = 0
+
+Queue:
+[ _  _  _  _  _ ]
+
+
+STEP 1: enQueue(10)
+
+rear = ( -1 + 1 ) % 5 = 0
+
+arr[0] = 10
+size = 1
+
+Queue:
+[ 10  _  _  _  _ ]
+
+front = 0
+rear = 0
+
+
+STEP 2: enQueue(20)
+
+rear = (0 + 1) % 5 = 1
+
+arr[1] = 20
+size = 2
+
+Queue:
+[ 10  20  _  _  _ ]
+
+front = 0
+rear = 1
+
+
+STEP 3: enQueue(30), enQueue(40), enQueue(50)
+
+Queue:
+[ 10  20  30  40  50 ]
+
+front = 0
+rear = 4
+size = 5
+
+isFull() = true
+
+
+STEP 4: deQueue()
+
+Remove element at front.
+
+front = (0 + 1) % 5 = 1
+size = 4
+
+Logical Queue:
+10 removed
+
+[ 10  20  30  40  50 ]
+
+front = 1
+rear = 4
+
+
+STEP 5: deQueue()
+
+front = (1 + 1) % 5 = 2
+size = 3
+
+Logical Queue:
+20 removed
+
+front = 2
+rear = 4
+
+Front = 30
+Rear = 50
+
+
+STEP 6: enQueue(60)
+
+rear = (4 + 1) % 5 = 0
+
+arr[0] = 60
+size = 4
+
+Queue:
+[ 60  20  30  40  50 ]
+
+front = 2
+rear = 0
+
+Notice:
+Rear moved from index 4 to index 0.
+
+
+STEP 7: enQueue(70)
+
+rear = (0 + 1) % 5 = 1
+
+arr[1] = 70
+size = 5
+
+Queue:
+[ 60  70  30  40  50 ]
+
+front = 2
+rear = 1
+
+Logical Queue:
+30 -> 40 -> 50 -> 60 -> 70
+
+isFull() = true
+
+FINAL OUTPUT:
+
+Front = 30
+Rear = 70
+
+
+COMPLEXITY:
+
+1. enQueue():
+   Time: O(1)
+
+2. deQueue():
+   Time: O(1)
+
+3. Front():
+   Time: O(1)
+
+4. Rear():
+   Time: O(1)
+
+5. isEmpty():
+   Time: O(1)
+
+6. isFull():
+   Time: O(1)
+
+Space Complexity:
+O(k)
+
+Where k = Queue Capacity.
+
+KEY CONCEPTS:
+
+1. Circular Queue follows FIFO.
+
+2. front points to the first valid element.
+
+3. rear points to the last inserted element.
+
+4. size tracks the number of stored elements.
+
+5. Empty condition:
+   size == 0
+
+6. Full condition:
+   size == capacity
+
+7. Circular movement:
+   (index + 1) % capacity
+
+8. Modulo brings the index back to 0
+   after reaching capacity - 1.
+
+9. DeQueue does not physically shift elements.
+
+10. Old array values after deletion are irrelevant
+    because size and pointers define valid elements.
+*/

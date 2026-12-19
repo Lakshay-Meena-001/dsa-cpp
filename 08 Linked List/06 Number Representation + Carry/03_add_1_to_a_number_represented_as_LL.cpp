@@ -1,6 +1,40 @@
+
 #include <iostream>
 using namespace std;
 
+/*
+QUESTION:
+
+Given a Linked List representing a non-negative number.
+Each node contains one digit.
+Digits are stored in FORWARD ORDER.
+
+Add 1 to the number and return the updated Linked List.
+
+INPUT 1:
+1 -> 2 -> 9
+
+129 + 1 = 130
+
+OUTPUT 1:
+1 -> 3 -> 0 -> NULL
+
+
+INPUT 2:
+9 -> 9 -> 9
+
+999 + 1 = 1000
+
+OUTPUT 2:
+1 -> 0 -> 0 -> 0 -> NULL
+
+
+APPROACHES:
+1. Reverse -> Add One -> Reverse Back
+2. Recursion
+*/
+
+// Step 1: Create Linked List Node
 struct ListNode
 {
     int val;
@@ -13,6 +47,7 @@ struct ListNode
     }
 };
 
+// Step 2: Reverse Linked List
 ListNode *reverseList(ListNode *head)
 {
     ListNode *prev = nullptr;
@@ -23,6 +58,7 @@ ListNode *reverseList(ListNode *head)
         ListNode *next = curr->next;
 
         curr->next = prev;
+
         prev = curr;
         curr = next;
     }
@@ -30,30 +66,24 @@ ListNode *reverseList(ListNode *head)
     return prev;
 }
 
-// Approach 1: Reverse -> Add 1 -> Reverse back
+// APPROACH 1: Reverse -> Add One -> Reverse Back
 ListNode *addOneReverse(ListNode *head)
 {
-    // Pehle list ko reverse kar diya taaki rightmost digit pehle mile
+    // Reverse list to start from rightmost digit
     head = reverseList(head);
 
     ListNode *curr = head;
     int carry = 1;
 
+    // Add 1 and propagate carry
     while (curr != nullptr && carry != 0)
     {
-        // curent int value
-        int x = curr->val;
+        int sum = curr->val + carry;
 
-        // sum of current and carry
-        int sum = x + carry;
-
-        // Current digit store karo
         curr->val = sum % 10;
-
-        // Next position ke liye carry
         carry = sum / 10;
 
-        // Agar carry abhi bhi hai aur last node aa gayi hai, to extra node banani padegi
+        // If carry remains at last node, create new node
         if (carry != 0 && curr->next == nullptr)
         {
             curr->next = new ListNode(0);
@@ -62,44 +92,42 @@ ListNode *addOneReverse(ListNode *head)
         curr = curr->next;
     }
 
-    // Original order wapas lao
+    // Restore original order
     head = reverseList(head);
 
     return head;
 }
 
-// Recursive function carry return karta hai
-int addOneRecursiveHelper(ListNode *node)
+// APPROACH 2: Recursive Helper
+int addOneHelper(ListNode *node)
 {
-    // List ke end tak pahunch gaye
-    // Yahin se 1 carry ke form mein wapas jayega
+    // Base case: return carry 1
     if (node == nullptr)
     {
         return 1;
     }
 
-    // Pehle rightmost digit process hogi
-    int carry = addOneRecursiveHelper(node->next);
+    // Process next node first
+    int carry = addOneHelper(node->next);
 
+    // Add carry to current digit
     int sum = node->val + carry;
 
-    // Current digit update karo
     node->val = sum % 10;
 
-    // Agar sum 10 ya usse zyada hai to carry 1 hoga
     return sum / 10;
 }
 
-// Approach 2: Recursion
+// Recursive Approach
 ListNode *addOneRecursive(ListNode *head)
 {
-    int carry = addOneRecursiveHelper(head);
+    int carry = addOneHelper(head);
 
-    // Agar final carry bacha hai
-    // jaise 999 + 1 = 1000
+    // If final carry remains, create new head
     if (carry != 0)
     {
         ListNode *newHead = new ListNode(carry);
+
         newHead->next = head;
         head = newHead;
     }
@@ -107,6 +135,7 @@ ListNode *addOneRecursive(ListNode *head)
     return head;
 }
 
+// Step 3: Print Linked List
 void printList(ListNode *head)
 {
     while (head != nullptr)
@@ -124,6 +153,8 @@ void printList(ListNode *head)
 
 int main()
 {
+    // INPUT 1: 129
+
     ListNode *head1 = new ListNode(1);
     head1->next = new ListNode(2);
     head1->next->next = new ListNode(9);
@@ -131,18 +162,22 @@ int main()
     cout << "Original: ";
     printList(head1);
 
+    // Using Reverse Approach
     ListNode *result1 = addOneReverse(head1);
 
     cout << "Reverse Approach: ";
     printList(result1);
 
+    // INPUT 2: 999
+
     ListNode *head2 = new ListNode(9);
     head2->next = new ListNode(9);
     head2->next->next = new ListNode(9);
 
-    cout << "Original: ";
+    cout << "\nOriginal: ";
     printList(head2);
 
+    // Using Recursive Approach
     ListNode *result2 = addOneRecursive(head2);
 
     cout << "Recursive Approach: ";
@@ -152,34 +187,127 @@ int main()
 }
 
 /*
-Input 1:
+========================================
+DRY RUN: APPROACH 1 (REVERSE)
+========================================
+
+INPUT:
 1 -> 2 -> 9
 
-129 + 1 = 130
+STEP 1: Reverse Linked List
 
-Output:
+9 -> 2 -> 1
+
+STEP 2: carry = 1
+
+ITERATION 1:
+
+curr->val = 9
+carry = 1
+
+sum = 9 + 1 = 10
+
+digit = 10 % 10 = 0
+carry = 10 / 10 = 1
+
+List = 0 -> 2 -> 1
+
+
+ITERATION 2:
+
+curr->val = 2
+carry = 1
+
+sum = 2 + 1 = 3
+
+digit = 3
+carry = 0
+
+List = 0 -> 3 -> 1
+
+
+STEP 3: Reverse Again
+
+1 -> 3 -> 0
+
+OUTPUT:
 1 -> 3 -> 0 -> NULL
 
-Input 2:
+
+========================================
+DRY RUN: APPROACH 2 (RECURSION)
+========================================
+
+INPUT:
 9 -> 9 -> 9
 
-999 + 1 = 1000
+STEP 1: Recursion goes to NULL
 
-Output:
+9 -> 9 -> 9 -> NULL
+
+STEP 2: Return starts
+
+BASE CASE:
+NULL returns carry = 1
+
+
+LAST NODE:
+
+9 + 1 = 10
+
+digit = 0
+carry = 1
+
+
+SECOND NODE:
+
+9 + 1 = 10
+
+digit = 0
+carry = 1
+
+
+FIRST NODE:
+
+9 + 1 = 10
+
+digit = 0
+carry = 1
+
+
+STEP 3: Final carry remains 1
+
+Create new head with value 1.
+
+OUTPUT:
+
 1 -> 0 -> 0 -> 0 -> NULL
 
-Approach 1:
-Reverse -> Add 1 -> Reverse
+
+========================================
+COMPLEXITY
+========================================
+
+REVERSE APPROACH:
 
 Time Complexity: O(n)
 Auxiliary Space: O(1)
 
-Approach 2:
-Recursion
+
+RECURSIVE APPROACH:
 
 Time Complexity: O(n)
-Auxiliary Space: O(n) because of recursion call stack
+Auxiliary Space: O(n)
+(Recursion call stack)
 
-Important:
-Carry rightmost digit se left ki taraf propagate hota hai.
+
+KEY LOGIC:
+
+sum = digit + carry
+
+digit = sum % 10
+
+carry = sum / 10
+
+========================================
 */

@@ -61,7 +61,7 @@ int main()
     // directed + Weighted
     // pair = {Neighbour, Weight}
 
-    vector<vector<int>> weightedEdges = {
+    vector<vector<int>> weightedEdges2 = {
         {0, 1, 5},
         {0, 2, 2},
         {1, 3, 8},
@@ -69,7 +69,7 @@ int main()
 
     vector<vector<pair<int, int>>> weightedDirectedAdj(n);
 
-    for (const auto &edge : weightedEdges)
+    for (const auto &edge : weightedEdges2)
     {
         int u = edge[0];
         int v = edge[1];
