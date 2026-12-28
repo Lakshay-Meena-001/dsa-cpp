@@ -11,7 +11,6 @@ vector<int> nextGreaterElement(vector<int> &nums1, vector<int> &nums2)
     // Step 1: Calculate NGE for every element of nums2
     for (int num : nums2)
     {
-
         while (!st.empty() && st.top() < num)
         {
 

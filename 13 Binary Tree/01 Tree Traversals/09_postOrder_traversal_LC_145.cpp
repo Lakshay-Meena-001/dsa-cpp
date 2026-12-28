@@ -1,48 +1,51 @@
-#include <bits/stdc++.h>
+
+#include <iostream>
+#include <vector>
 using namespace std;
 
-struct TreeNode
-{
+struct TreeNode {
     int val;
-    TreeNode *left;
-    TreeNode *right;
+    TreeNode* left;
+    TreeNode* right;
 
-    TreeNode(int x)
-    {
+    TreeNode(int x) {
         val = x;
         left = nullptr;
         right = nullptr;
     }
 };
 
-class Solution
-{
+class Solution {
 public:
-    void postorder(TreeNode *root, vector<int> &ans)
-    {
-        if (root == nullptr)
-        {
+    void solve(TreeNode* root, vector<int>& ans) {
+
+        if (root == nullptr) {
             return;
         }
 
-        postorder(root->left, ans);
+        // First complete left subtree
+        solve(root->left, ans);
 
-        postorder(root->right, ans);
+        // Then complete right subtree
+        solve(root->right, ans);
 
+        // Process current node at the end
         ans.push_back(root->val);
     }
 
-    vector<int> postorderTraversal(TreeNode *root)
-    {
+    vector<int> postorderTraversal(TreeNode* root) {
+
         vector<int> ans;
-        postorder(root, ans);
+
+        solve(root, ans);
+
         return ans;
     }
 };
 
-int main()
-{
-    TreeNode *root = new TreeNode(1);
+int main() {
+
+    TreeNode* root = new TreeNode(1);
 
     root->left = new TreeNode(2);
     root->right = new TreeNode(3);
@@ -57,8 +60,7 @@ int main()
 
     vector<int> ans = obj.postorderTraversal(root);
 
-    for (int x : ans)
-    {
+    for (int x : ans) {
         cout << x << " ";
     }
 
@@ -66,27 +68,3 @@ int main()
 
     return 0;
 }
-
-/*
-Pattern:
-Left -> Right -> Root
-
-Dry run:
-4 -> 5 -> 2 -> 6 -> 7 -> 3 -> 1
-
-Time Complexity:
-O(N), because every node is visited exactly once.
-
-Auxiliary Space:
-O(H), due to recursive call stack.
-
-Balanced tree: O(log N)
-Skewed tree: O(N)
-
-Important:
-In Postorder, a node is processed only after both its
-left and right subtrees have been traversed.
-
-This is useful when a parent depends on results from
-its children, such as calculating tree height or deleting a tree.
-*/

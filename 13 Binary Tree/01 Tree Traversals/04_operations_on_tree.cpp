@@ -28,8 +28,7 @@ bool search(TreeNode *root, int target)
         return true;
     }
 
-    return search(root->left, target) ||
-           search(root->right, target);
+    return search(root->left, target) || search(root->right, target);
 }
 
 // 2. Insert using level order

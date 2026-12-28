@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+
+#include <iostream>
+#include <vector>
 using namespace std;
 
 struct TreeNode
@@ -18,30 +20,38 @@ struct TreeNode
 class Solution
 {
 public:
-    void inorder(TreeNode *root, vector<int> &ans)
+    void solve(TreeNode *root, vector<int> &ans)
     {
+
         if (root == nullptr)
         {
             return;
         }
 
-        inorder(root->left, ans);
+        // First traverse left subtree
+        solve(root->left, ans);
 
+        // Process current node
         ans.push_back(root->val);
 
-        inorder(root->right, ans);
+        // Finally traverse right subtree
+        solve(root->right, ans);
     }
 
     vector<int> inorderTraversal(TreeNode *root)
     {
+
         vector<int> ans;
-        inorder(root, ans);
+
+        solve(root, ans);
+
         return ans;
     }
 };
 
 int main()
 {
+
     TreeNode *root = new TreeNode(1);
 
     root->left = new TreeNode(2);
@@ -66,25 +76,3 @@ int main()
 
     return 0;
 }
-
-/*
-Pattern:
-Left -> Root -> Right
-
-Dry run:
-4 -> 2 -> 5 -> 1 -> 6 -> 3 -> 7
-
-Time Complexity:
-O(N), because every node is visited exactly once.
-
-Auxiliary Space:
-O(H), due to recursive call stack.
-H = height of the tree.
-
-Balanced tree: O(log N)
-Skewed tree: O(N)
-
-Important:
-Inorder traversal of a general Binary Tree is NOT necessarily sorted.
-It gives sorted order only when the tree follows BST properties.
-*/

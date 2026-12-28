@@ -11,8 +11,7 @@ struct TreeNode
     TreeNode *left;
     TreeNode *right;
 
-    TreeNode(int val)
-        : data(val), left(nullptr), right(nullptr) {}
+    TreeNode(int val) : data(val), left(nullptr), right(nullptr) {}
 };
 
 TreeNode *buildTree(const vector<string> &values)
